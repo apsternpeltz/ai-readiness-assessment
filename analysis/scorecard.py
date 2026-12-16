@@ -106,7 +106,8 @@ def plot(results: pd.DataFrame) -> None:
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    results = score(pd.read_csv(DATA))
+    # sep=None detects comma or semicolon (Excel in some locales saves semicolons)
+    results = score(pd.read_csv(DATA, sep=None, engine="python", encoding="utf-8-sig"))
     columns = ["process_id", "process", *DIMENSION_ITEMS, "readiness", "value",
                "weakest_dimension", "blocker", "quadrant"]
     results[columns].sort_values(["quadrant", "readiness"], ascending=[True, False]).to_csv(
