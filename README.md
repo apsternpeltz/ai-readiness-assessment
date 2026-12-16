@@ -37,7 +37,10 @@ Processes are also scored on value (volume 40%, effort 35%, error rate 25%), so 
 
 The questionnaire in `framework/questionnaire.md` has 18 questions (A1 to F3). The assessor scores each from 1 to 5 and records the evidence. The scores go into `data/processes.csv`, one row per process.
 
-For an example of what good evidence looks like, see the full P01 assessment in [`framework/worked-example-p01.md`](framework/worked-example-p01.md). It shows every score with its evidence, why it is not one point higher or lower, and the calculation.
+Two full assessments show what good evidence looks like. Each score has its evidence, a note on why it is not one point higher or lower, and the calculation:
+
+- [`framework/worked-example-p01.md`](framework/worked-example-p01.md): a process that is ready for a pilot (Start here).
+- [`framework/worked-example-p02.md`](framework/worked-example-p02.md): a high-value process that needs groundwork first (Fix groundwork).
 
 The scoring workbook `data/scoring_template.xlsx` makes this easier. It has an Input sheet with 1 to 5 dropdowns and question hints, and a Results sheet that calculates the scores live. To feed the script, save the Input sheet as CSV UTF-8 over `data/processes.csv`.
 
@@ -87,6 +90,7 @@ ai-readiness-assessment/
     scoring.md          # dimensions, scales, weights
     questionnaire.md    # questions used to score each dimension
     worked-example-p01.md  # full P01 assessment with evidence per question
+    worked-example-p02.md  # full P02 assessment with evidence per question
   data/
     processes.csv       # synthetic process inventory and scores
     scoring_template.xlsx  # Excel input and live scoring workbook
