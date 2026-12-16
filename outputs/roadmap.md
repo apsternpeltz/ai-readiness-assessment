@@ -74,7 +74,7 @@ Blocked by process stability (1.3), since every request differs. Low priority. A
 - Scores are judgement-based. In a real engagement each score needs evidence, such as error logs, process maps or interviews.
 - A high score on one dimension does not offset a blocker on another.
 - Phase timings assume available owners and sponsors. Without them, groundwork takes longer.
-- Thresholds (3.5 on each axis) and weights are assumptions. Test sensitivity by changing them in `analysis/scorecard.py` or on the Settings sheet of the workbook.
+- Thresholds (3.5 on each axis) and weights are assumptions. The sensitivity check in `sensitivity.md` shows the Phase 1 picks (P01 and P03) stay in "Start here" unless the threshold rises to 4.0. The quick wins P06 and P10 and the month-end pack P05 are the most sensitive to these assumptions.
 - Automation should keep human review for decisions with financial, regulatory or reputational impact.
 
 ## Next steps
