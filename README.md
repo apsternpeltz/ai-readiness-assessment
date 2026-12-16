@@ -16,36 +16,56 @@ Many AI initiatives stall because the process, data or people are not ready, not
 
 Each process is scored from 1 (not ready) to 5 (fully ready) on five dimensions.
 
-| Dimension | What it asks |
-|---|---|
-| Data quality and availability | Is the data accurate, structured, accessible and documented? |
-| Process stability | Is the process standardised and repeatable, or full of exceptions? |
-| Systems and integration | Can the process connect to the tools needed (APIs, exports, Power Platform)? |
-| Risk and compliance | What are the control, audit and regulatory requirements? How costly is an error? |
-| People and change readiness | Is there an owner, sponsor, skills and appetite to adopt the change? |
+| Dimension | Weight | What it asks |
+|---|---|---|
+| Data quality and availability | 25% | Is the data accurate, structured, accessible and documented? |
+| Process stability | 25% | Is the process standardised and repeatable, or full of exceptions? |
+| Systems and integration | 15% | Can the process connect to the tools needed (APIs, exports, Power Platform)? |
+| Risk and compliance | 15% | What are the control, audit and regulatory requirements? How costly is an error? |
+| People and change readiness | 20% | Is there an owner, sponsor, skills and appetite to adopt the change? |
 
-The overall readiness score is a weighted average. Weights are configurable and documented in `framework/scoring.md`.
+The overall readiness score is a weighted average. Any dimension scoring 2.0 or lower is flagged as a blocker. Weights and thresholds are initial assumptions, not industry standards. They are documented in `framework/scoring.md` and can be changed in `analysis/scorecard.py`.
 
-Processes are also scored on value (volume, effort, error rate), so they can be placed on a value versus readiness matrix:
+Processes are also scored on value (volume 40%, effort 35%, error rate 25%), so they can be placed on a value versus readiness matrix with a threshold of 3.5 on each axis:
 
 - High value and high readiness: start here.
 - High value and low readiness: fix the groundwork first.
 - Low value and high readiness: quick wins if cheap.
 - Low value and low readiness: deprioritise.
 
+## How data gets in
+
+The questionnaire in `framework/questionnaire.md` has 18 questions (A1 to F3). The assessor scores each from 1 to 5 and records the evidence. The scores go into `data/processes.csv`, one row per process.
+
+The scoring workbook `data/scoring_template.xlsx` makes this easier. It has an Input sheet with 1 to 5 dropdowns and question hints, and a Results sheet that calculates the scores live. To feed the script, save the Input sheet as CSV UTF-8 over `data/processes.csv`.
+
+The sample data is synthetic: all scores and evidence notes were written for illustration.
+
 ## Worked example
 
-A synthetic finance operations function with about 8 to 10 typical processes, for example:
+Ten synthetic finance operations processes, scored and placed on the matrix.
 
-- Monthly fee and expense calculations
-- Invoice intake and coding
-- Bank and portfolio reconciliations
-- Month-end reporting packs
-- Data validation and reporting controls
+![Value versus readiness matrix](outputs/matrix.png)
 
-The example produces a scorecard, a value versus readiness matrix and a phased roadmap.
+| Quadrant | Processes |
+|---|---|
+| Start here | Monthly management fee calculation (P01), Bank reconciliation (P03) |
+| Fix groundwork | Invoice intake and coding (P02), Portfolio-to-ledger reconciliation (P04), Month-end reporting pack (P05) |
+| Quick win | Expense accrual and prepayment schedules (P06), Payment approval and release (P10) |
+| Deprioritise | Regulatory and investor reporting (P07), Vendor master data maintenance (P08), Ad hoc management data requests (P09) |
 
-## Planned repo structure
+Four processes carry blockers (P07, P08, P09, P10). P10 is a quick win on the numbers, but its risk score is 1.7, so any automation should add checks around payments and keep human approval.
+
+## Run it
+
+```
+pip install pandas matplotlib
+python analysis/scorecard.py
+```
+
+The script reads `data/processes.csv` (comma or semicolon separated) and writes `outputs/results.csv`, `outputs/matrix.png` and `outputs/matrix.svg`.
+
+## Repo structure
 
 ```
 ai-readiness-assessment/
@@ -55,26 +75,16 @@ ai-readiness-assessment/
     questionnaire.md    # questions used to score each dimension
   data/
     processes.csv       # synthetic process inventory and scores
+    scoring_template.xlsx  # Excel input and live scoring workbook
   analysis/
     scorecard.py        # calculates scores and builds the matrix
   outputs/
+    results.csv         # calculated scores and quadrants
     matrix.png          # value vs readiness chart
-    roadmap.md          # phased recommendations
-  summary/
-    one-pager.md        # client-style executive summary
+    matrix.svg
 ```
 
-## Method
-
-1. Define the dimensions, scales and weights.
-2. Build a questionnaire so scores are evidence-based and repeatable.
-3. Score a synthetic process inventory.
-4. Calculate readiness and value scores with Python and visualise the matrix.
-5. Turn the results into a prioritised, phased roadmap with risks and next steps.
-
-## Tools
-
-Python (pandas, matplotlib), Markdown, CSV.
+Planned: `outputs/roadmap.md` (phased recommendations) and `summary/one-pager.md` (client-style summary).
 
 ## Limitations
 
