@@ -56,9 +56,11 @@ Ten synthetic finance operations processes, scored and placed on the matrix.
 
 Four processes carry blockers (P07, P08, P09, P10). P10 is a quick win on the numbers, but its risk score is 1.7, so any automation should add checks around payments and keep human approval.
 
-## Roadmap
+## Roadmap and summary
 
 The results are turned into a three-phase plan in [`outputs/roadmap.md`](outputs/roadmap.md): pilot P01 and P03 first, start groundwork on P04 and P02, scale in phase 2, and reassess the blocked processes in phase 3.
+
+A client-style executive summary is in [`summary/one-pager.md`](summary/one-pager.md).
 
 ## Run it
 
@@ -87,9 +89,9 @@ ai-readiness-assessment/
     matrix.png          # value vs readiness chart
     matrix.svg
     roadmap.md          # phased recommendations
+  summary/
+    one-pager.md        # client-style executive summary
 ```
-
-Planned: `summary/one-pager.md` (client-style summary).
 
 ## Limitations
 
