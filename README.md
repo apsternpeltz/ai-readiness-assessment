@@ -56,6 +56,10 @@ Ten synthetic finance operations processes, scored and placed on the matrix.
 
 Four processes carry blockers (P07, P08, P09, P10). P10 is a quick win on the numbers, but its risk score is 1.7, so any automation should add checks around payments and keep human approval.
 
+## Sensitivity check
+
+Because the weights and the 3.5 threshold are assumptions, `analysis/sensitivity.py` re-classifies every process under nine alternative settings (different thresholds, and equal, data-heavy, risk-heavy and people-heavy weights). In the synthetic example, 4 of 10 processes keep the same quadrant in every scenario. The two "Start here" processes change only if the threshold rises to 4.0, while payment approval (P10) is the most sensitive. Results are in [`outputs/sensitivity.md`](outputs/sensitivity.md).
+
 ## Roadmap and summary
 
 The results are turned into a three-phase plan in [`outputs/roadmap.md`](outputs/roadmap.md): pilot P01 and P03 first, start groundwork on P04 and P02, scale in phase 2, and reassess the blocked processes in phase 3.
@@ -67,9 +71,10 @@ A client-style executive summary is in [`summary/one-pager.md`](summary/one-page
 ```
 pip install pandas matplotlib
 python analysis/scorecard.py
+python analysis/sensitivity.py
 ```
 
-The script reads `data/processes.csv` (comma or semicolon separated) and writes `outputs/results.csv`, `outputs/matrix.png` and `outputs/matrix.svg`.
+The first script reads `data/processes.csv` (comma or semicolon separated) and writes `outputs/results.csv`, `outputs/matrix.png` and `outputs/matrix.svg`. The second writes `outputs/sensitivity.csv` and `outputs/sensitivity.md`.
 
 ## Repo structure
 
@@ -84,10 +89,12 @@ ai-readiness-assessment/
     scoring_template.xlsx  # Excel input and live scoring workbook
   analysis/
     scorecard.py        # calculates scores and builds the matrix
+    sensitivity.py      # tests how stable results are to weights and thresholds
   outputs/
     results.csv         # calculated scores and quadrants
     matrix.png          # value vs readiness chart
     matrix.svg
+    sensitivity.md      # sensitivity check results
     roadmap.md          # phased recommendations
   summary/
     one-pager.md        # client-style executive summary
