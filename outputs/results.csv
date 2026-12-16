@@ -1,0 +1,11 @@
+process_id,process,data_quality,process_stability,systems,risk,people,readiness,value,weakest_dimension,blocker,quadrant
+P07,Regulatory and investor reporting,3.0,3.0,3.0,1.7,3.0,2.8,2.95,risk,True,Deprioritise
+P09,Ad hoc data requests from management,2.3,1.3,2.7,4.0,3.0,2.5,2.35,process_stability,True,Deprioritise
+P08,Vendor master data maintenance,2.3,2.3,2.7,2.3,2.0,2.3,2.65,people,True,Deprioritise
+P02,Invoice intake and coding,3.0,2.7,3.7,3.3,3.7,3.22,4.4,process_stability,False,Fix groundwork
+P05,Month-end reporting pack,3.0,3.0,2.7,3.0,3.3,3.02,3.7,systems,False,Fix groundwork
+P04,Portfolio-to-ledger reconciliation,3.0,3.0,2.7,2.7,3.0,2.91,4.35,systems,False,Fix groundwork
+P06,Expense accrual and prepayment schedules,4.0,4.0,3.3,3.7,3.3,3.71,3.0,systems,False,Quick win
+P10,Payment approval and release,4.0,4.0,3.7,1.7,3.7,3.55,2.8,risk,True,Quick win
+P01,Monthly management fee calculation,4.0,4.0,4.0,3.7,4.0,3.96,4.0,risk,False,Start here
+P03,Bank reconciliation,4.0,3.7,4.0,3.7,4.0,3.88,4.4,process_stability,False,Start here
