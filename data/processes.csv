@@ -1,0 +1,11 @@
+process_id,process,description,A1,A2,A3,B1,B2,B3,C1,C2,C3,D1,D2,D3,E1,E2,E3,F1,F2,F3,evidence_note
+P01,Monthly management fee calculation,Calculate fees from AUM and fee schedules,4,4,4,4,4,4,4,4,4,3,4,4,4,4,4,4,4,4,"Structured inputs, stable fee rules, clear owner; controls well documented."
+P02,Invoice intake and coding,"Receive supplier invoices, extract data, assign GL codes",3,2,4,3,2,3,4,3,4,3,4,3,4,3,4,5,4,4,"Mixed PDF and email formats, many coding exceptions; high volume."
+P03,Bank reconciliation,Match bank transactions to ledger entries,4,4,4,4,3,4,4,4,4,3,4,4,4,4,4,5,4,4,Bank feeds are structured; matching rules stable; few unmatched items.
+P04,Portfolio-to-ledger reconciliation,Reconcile portfolio system positions to back-office ledger,3,3,3,3,3,3,3,2,3,2,3,3,3,3,3,4,5,4,Two systems with different identifiers; manual mapping tables; high effort and errors.
+P05,Month-end reporting pack,Compile management reports from several sources,3,3,3,3,3,3,3,2,3,3,3,3,3,3,4,3,5,3,Spreadsheets linked by hand; stable layout; reviewers want commentary.
+P06,Expense accrual and prepayment schedules,Maintain accrual schedules and monthly postings,4,4,4,4,4,4,3,3,4,3,4,4,3,3,4,3,3,3,Rule-based and repetitive; some manual postings.
+P07,Regulatory and investor reporting,Prepare reports for regulators and investors,3,3,3,3,3,3,3,3,3,1,2,2,3,3,3,2,4,3,Errors are costly and regulated; strict audit trail and sign-off needed.
+P08,Vendor master data maintenance,Create and update supplier records,2,2,3,2,2,3,3,2,3,2,3,2,2,2,2,3,2,3,"Inconsistent records, no clear owner or sponsor; duplicates frequent."
+P09,Ad hoc data requests from management,Answer one-off questions with custom analysis,2,2,3,1,1,2,3,2,3,4,4,4,3,3,3,2,3,2,Every request differs; low repeatability; low risk.
+P10,Payment approval and release,Approve and release supplier payments,4,4,4,4,4,4,4,3,4,1,2,2,4,3,4,4,2,2,Fraud and error risk is high; strong segregation of duties required.
